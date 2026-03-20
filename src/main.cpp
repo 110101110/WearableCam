@@ -7,8 +7,6 @@
 #include "time.h"
 #include "../include/camera_pins.h"
 
-const char *ssid = "Zhang";
-const char *password = "zhangqiutong";
 const char *ntpServer = "pool.ntp.org";
 
 // Timezone Configuration for UTC+8 (Singapore/Perth/Beijing)
@@ -21,47 +19,48 @@ static uint32_t nextId = 1;
 //hardcode for now
 bool isFlashEnabled = false;
 
+/* to synchronise time, will need to connect to wifi first, better to refactor it to two separate functions, one for wifi connection
+, the other for time synchronisation*/
+// void syncTime()
+// {
+//   Serial.print("Connecting WiFi for time sync...");
+//   WiFi.begin(ssid, password);
 
-void syncTime()
-{
-  Serial.print("Connecting WiFi for time sync...");
-  WiFi.begin(ssid, password);
+//   unsigned long startAttempt = millis();
+//   while (WiFi.status() != WL_CONNECTED && millis() - startAttempt < 10000)
+//   {
+//     delay(500);
+//     Serial.print(".");
+//   }
 
-  unsigned long startAttempt = millis();
-  while (WiFi.status() != WL_CONNECTED && millis() - startAttempt < 10000)
-  {
-    delay(500);
-    Serial.print(".");
-  }
+//   if (WiFi.status() == WL_CONNECTED)
+//   {
+//     Serial.println("\nWiFi Connected. Syncing Time...");
+//     configTime(gmtOffset_sec, daylightOffset_sec, ntpServer);
 
-  if (WiFi.status() == WL_CONNECTED)
-  {
-    Serial.println("\nWiFi Connected. Syncing Time...");
-    configTime(gmtOffset_sec, daylightOffset_sec, ntpServer);
+//     // Wait for NTP sync (up to 10 seconds)
+//     struct tm timeinfo;
+//     int retry = 0;
+//     while (!getLocalTime(&timeinfo) && retry < 10)
+//     {
+//       Serial.println("Waiting for NTP time...");
+//       delay(1000);
+//       retry++;
+//     }
 
-    // Wait for NTP sync (up to 10 seconds)
-    struct tm timeinfo;
-    int retry = 0;
-    while (!getLocalTime(&timeinfo) && retry < 10)
-    {
-      Serial.println("Waiting for NTP time...");
-      delay(1000);
-      retry++;
-    }
+//     if (retry < 10)
+//     {
+//       Serial.printf("Time synced: %02d:%02d:%02d\n", timeinfo.tm_hour, timeinfo.tm_min, timeinfo.tm_sec);
+//     }
 
-    if (retry < 10)
-    {
-      Serial.printf("Time synced: %02d:%02d:%02d\n", timeinfo.tm_hour, timeinfo.tm_min, timeinfo.tm_sec);
-    }
-
-    WiFi.disconnect(true);
-    WiFi.mode(WIFI_OFF);
-  }
-  else
-  {
-    Serial.println("\nWiFi failed. Using internal clock (will reset on reboot).");
-  }
-}
+//     WiFi.disconnect(true);
+//     WiFi.mode(WIFI_OFF);
+//   }
+//   else
+//   {
+//     Serial.println("\nWiFi failed. Using internal clock (will reset on reboot).");
+//   }
+// }
 
 void flashOnce(unsigned ms)
 {
@@ -104,10 +103,33 @@ bool initCamera()
 
 bool initSD()
 {
-  if (!SD_MMC.begin("/sdcard", true))
+  Serial.println("Starting SD_MMC initialization...");
+  Serial.flush();
+  delay(100);
+
+  if (!SD_MMC.begin("/sdcard", false))
+  {
+    Serial.println("ERROR: SD_MMC.begin() failed in 1-bit mode");
+    Serial.flush();
     return false;
+  }
+
+  Serial.println("SD_MMC initialized successfully");
+  uint64_t cardSize = SD_MMC.cardSize();
+  Serial.printf("Card size: %llu bytes\n", cardSize);
+  Serial.flush();
+
   if (!SD_MMC.exists("/photos"))
-    SD_MMC.mkdir("/photos");
+  {
+    Serial.println("Creating /photos directory...");
+    if (!SD_MMC.mkdir("/photos"))
+    {
+      Serial.println("ERROR: Failed to create /photos");
+      return false;
+    }
+  }
+
+  Serial.println("SD card ready!");
   return true;
 }
 
@@ -189,7 +211,7 @@ void setup()
   digitalWrite(FLASH_LED_GPIO, LOW);
 
   // Sync time first so SD files have correct metadata
-  syncTime();
+  // syncTime();
 
   if (initCamera() && initSD())
   {
@@ -209,9 +231,10 @@ void setup()
 void loop()
 {
   unsigned long now = millis();
-  if (now - lastShotMs >= 2000UL)
+  if (now - lastShotMs >= 1500UL)
   {
     lastShotMs = now;
     captureSave();
   }
 }
+
