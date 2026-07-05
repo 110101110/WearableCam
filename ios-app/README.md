@@ -1,2 +1,2 @@
-# IOS app
+# IOS APP
 *Swift & Xcode setup instructions*

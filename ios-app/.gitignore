@@ -1,1 +1,12 @@
-#ios specific
+xcuserdata/
+*.xcuserdatad
+*.xcuserstate
+
+build/
+DerivedData/
+.analytics
+
+.swiftpm/
+xcodeobjdir/
+
+.DS_Store
