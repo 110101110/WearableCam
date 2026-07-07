@@ -6,7 +6,7 @@
 //
 
 import XCTest
-@testable import cam
+@testable import WearableCam
 
 final class camTests: XCTestCase {
 

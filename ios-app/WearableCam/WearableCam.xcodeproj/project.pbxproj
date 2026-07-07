@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		570D1DCD2FFDA25E00103A4B /* ControlDashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 570D1DCC2FFDA25E00103A4B /* ControlDashboardView.swift */; };
 		57252BD12FF8159000C801E0 /* camApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 57252BD02FF8159000C801E0 /* camApp.swift */; };
 		57252BD32FF8159000C801E0 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 57252BD22FF8159000C801E0 /* ContentView.swift */; };
 		57252BD52FF8159100C801E0 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 57252BD42FF8159100C801E0 /* Assets.xcassets */; };
@@ -15,6 +16,8 @@
 		57252BEC2FF8159100C801E0 /* camUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 57252BEB2FF8159100C801E0 /* camUITests.swift */; };
 		57252BEE2FF8159100C801E0 /* camUITestsLaunchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 57252BED2FF8159100C801E0 /* camUITestsLaunchTests.swift */; };
 		57252BFB2FF818FD00C801E0 /* BluetoothManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 57252BFA2FF818FD00C801E0 /* BluetoothManager.swift */; };
+		572F70002FFDA8EB007B23FC /* WifiProvisioningView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 572F6FFF2FFDA8EB007B23FC /* WifiProvisioningView.swift */; };
+		572F70022FFDAA6C007B23FC /* DeviceDiscoveryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 572F70012FFDAA6C007B23FC /* DeviceDiscoveryView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -35,17 +38,20 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
-		57252BCD2FF8159000C801E0 /* cam.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = cam.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		570D1DCC2FFDA25E00103A4B /* ControlDashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ControlDashboardView.swift; sourceTree = "<group>"; };
+		57252BCD2FF8159000C801E0 /* WearableCam.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = WearableCam.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		57252BD02FF8159000C801E0 /* camApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = camApp.swift; sourceTree = "<group>"; };
 		57252BD22FF8159000C801E0 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		57252BD42FF8159100C801E0 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		57252BD72FF8159100C801E0 /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
-		57252BDD2FF8159100C801E0 /* camTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = camTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		57252BDD2FF8159100C801E0 /* WearableCamTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = WearableCamTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		57252BE12FF8159100C801E0 /* camTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = camTests.swift; sourceTree = "<group>"; };
-		57252BE72FF8159100C801E0 /* camUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = camUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		57252BE72FF8159100C801E0 /* WearableCamUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = WearableCamUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		57252BEB2FF8159100C801E0 /* camUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = camUITests.swift; sourceTree = "<group>"; };
 		57252BED2FF8159100C801E0 /* camUITestsLaunchTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = camUITestsLaunchTests.swift; sourceTree = "<group>"; };
 		57252BFA2FF818FD00C801E0 /* BluetoothManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BluetoothManager.swift; sourceTree = "<group>"; };
+		572F6FFF2FFDA8EB007B23FC /* WifiProvisioningView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WifiProvisioningView.swift; sourceTree = "<group>"; };
+		572F70012FFDAA6C007B23FC /* DeviceDiscoveryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeviceDiscoveryView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -86,9 +92,9 @@
 		57252BCE2FF8159000C801E0 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				57252BCD2FF8159000C801E0 /* cam.app */,
-				57252BDD2FF8159100C801E0 /* camTests.xctest */,
-				57252BE72FF8159100C801E0 /* camUITests.xctest */,
+				57252BCD2FF8159000C801E0 /* WearableCam.app */,
+				57252BDD2FF8159100C801E0 /* WearableCamTests.xctest */,
+				57252BE72FF8159100C801E0 /* WearableCamUITests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -97,10 +103,13 @@
 			isa = PBXGroup;
 			children = (
 				57252BD02FF8159000C801E0 /* camApp.swift */,
+				57252BFA2FF818FD00C801E0 /* BluetoothManager.swift */,
+				572F70012FFDAA6C007B23FC /* DeviceDiscoveryView.swift */,
+				570D1DCC2FFDA25E00103A4B /* ControlDashboardView.swift */,
+				572F6FFF2FFDA8EB007B23FC /* WifiProvisioningView.swift */,
 				57252BD22FF8159000C801E0 /* ContentView.swift */,
 				57252BD42FF8159100C801E0 /* Assets.xcassets */,
 				57252BD62FF8159100C801E0 /* Preview Content */,
-				57252BFA2FF818FD00C801E0 /* BluetoothManager.swift */,
 			);
 			path = cam;
 			sourceTree = "<group>";
@@ -133,9 +142,9 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		57252BCC2FF8159000C801E0 /* cam */ = {
+		57252BCC2FF8159000C801E0 /* WearableCam */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 57252BF12FF8159100C801E0 /* Build configuration list for PBXNativeTarget "cam" */;
+			buildConfigurationList = 57252BF12FF8159100C801E0 /* Build configuration list for PBXNativeTarget "WearableCam" */;
 			buildPhases = (
 				57252BC92FF8159000C801E0 /* Sources */,
 				57252BCA2FF8159000C801E0 /* Frameworks */,
@@ -145,14 +154,14 @@
 			);
 			dependencies = (
 			);
-			name = cam;
+			name = WearableCam;
 			productName = cam;
-			productReference = 57252BCD2FF8159000C801E0 /* cam.app */;
+			productReference = 57252BCD2FF8159000C801E0 /* WearableCam.app */;
 			productType = "com.apple.product-type.application";
 		};
-		57252BDC2FF8159100C801E0 /* camTests */ = {
+		57252BDC2FF8159100C801E0 /* WearableCamTests */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 57252BF42FF8159100C801E0 /* Build configuration list for PBXNativeTarget "camTests" */;
+			buildConfigurationList = 57252BF42FF8159100C801E0 /* Build configuration list for PBXNativeTarget "WearableCamTests" */;
 			buildPhases = (
 				57252BD92FF8159100C801E0 /* Sources */,
 				57252BDA2FF8159100C801E0 /* Frameworks */,
@@ -163,14 +172,14 @@
 			dependencies = (
 				57252BDF2FF8159100C801E0 /* PBXTargetDependency */,
 			);
-			name = camTests;
+			name = WearableCamTests;
 			productName = camTests;
-			productReference = 57252BDD2FF8159100C801E0 /* camTests.xctest */;
+			productReference = 57252BDD2FF8159100C801E0 /* WearableCamTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
 		};
-		57252BE62FF8159100C801E0 /* camUITests */ = {
+		57252BE62FF8159100C801E0 /* WearableCamUITests */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 57252BF72FF8159100C801E0 /* Build configuration list for PBXNativeTarget "camUITests" */;
+			buildConfigurationList = 57252BF72FF8159100C801E0 /* Build configuration list for PBXNativeTarget "WearableCamUITests" */;
 			buildPhases = (
 				57252BE32FF8159100C801E0 /* Sources */,
 				57252BE42FF8159100C801E0 /* Frameworks */,
@@ -181,9 +190,9 @@
 			dependencies = (
 				57252BE92FF8159100C801E0 /* PBXTargetDependency */,
 			);
-			name = camUITests;
+			name = WearableCamUITests;
 			productName = camUITests;
-			productReference = 57252BE72FF8159100C801E0 /* camUITests.xctest */;
+			productReference = 57252BE72FF8159100C801E0 /* WearableCamUITests.xctest */;
 			productType = "com.apple.product-type.bundle.ui-testing";
 		};
 /* End PBXNativeTarget section */
@@ -209,7 +218,7 @@
 					};
 				};
 			};
-			buildConfigurationList = 57252BC82FF8159000C801E0 /* Build configuration list for PBXProject "cam" */;
+			buildConfigurationList = 57252BC82FF8159000C801E0 /* Build configuration list for PBXProject "WearableCam" */;
 			compatibilityVersion = "Xcode 14.0";
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
@@ -222,9 +231,9 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				57252BCC2FF8159000C801E0 /* cam */,
-				57252BDC2FF8159100C801E0 /* camTests */,
-				57252BE62FF8159100C801E0 /* camUITests */,
+				57252BCC2FF8159000C801E0 /* WearableCam */,
+				57252BDC2FF8159100C801E0 /* WearableCamTests */,
+				57252BE62FF8159100C801E0 /* WearableCamUITests */,
 			);
 		};
 /* End PBXProject section */
@@ -261,6 +270,9 @@
 			buildActionMask = 2147483647;
 			files = (
 				57252BD32FF8159000C801E0 /* ContentView.swift in Sources */,
+				572F70022FFDAA6C007B23FC /* DeviceDiscoveryView.swift in Sources */,
+				572F70002FFDA8EB007B23FC /* WifiProvisioningView.swift in Sources */,
+				570D1DCD2FFDA25E00103A4B /* ControlDashboardView.swift in Sources */,
 				57252BFB2FF818FD00C801E0 /* BluetoothManager.swift in Sources */,
 				57252BD12FF8159000C801E0 /* camApp.swift in Sources */,
 			);
@@ -288,12 +300,12 @@
 /* Begin PBXTargetDependency section */
 		57252BDF2FF8159100C801E0 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			target = 57252BCC2FF8159000C801E0 /* cam */;
+			target = 57252BCC2FF8159000C801E0 /* WearableCam */;
 			targetProxy = 57252BDE2FF8159100C801E0 /* PBXContainerItemProxy */;
 		};
 		57252BE92FF8159100C801E0 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			target = 57252BCC2FF8159000C801E0 /* cam */;
+			target = 57252BCC2FF8159000C801E0 /* WearableCam */;
 			targetProxy = 57252BE82FF8159100C801E0 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
@@ -429,6 +441,7 @@
 				DEVELOPMENT_TEAM = 6297L2H9Z2;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_NSBluetoothAlwaysUsageDescription = "This app requires Bluetooth access to connect to and control your camera device";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -458,6 +471,7 @@
 				DEVELOPMENT_TEAM = 6297L2H9Z2;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_NSBluetoothAlwaysUsageDescription = "This app requires Bluetooth access to connect to and control your camera device";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -492,7 +506,7 @@
 				SWIFT_EMIT_LOC_STRINGS = NO;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/cam.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/cam";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/WearableCam.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/WearableCam";
 			};
 			name = Debug;
 		};
@@ -512,7 +526,7 @@
 				SWIFT_EMIT_LOC_STRINGS = NO;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/cam.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/cam";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/WearableCam.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/WearableCam";
 			};
 			name = Release;
 		};
@@ -555,7 +569,7 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		57252BC82FF8159000C801E0 /* Build configuration list for PBXProject "cam" */ = {
+		57252BC82FF8159000C801E0 /* Build configuration list for PBXProject "WearableCam" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				57252BEF2FF8159100C801E0 /* Debug */,
@@ -564,7 +578,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		57252BF12FF8159100C801E0 /* Build configuration list for PBXNativeTarget "cam" */ = {
+		57252BF12FF8159100C801E0 /* Build configuration list for PBXNativeTarget "WearableCam" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				57252BF22FF8159100C801E0 /* Debug */,
@@ -573,7 +587,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		57252BF42FF8159100C801E0 /* Build configuration list for PBXNativeTarget "camTests" */ = {
+		57252BF42FF8159100C801E0 /* Build configuration list for PBXNativeTarget "WearableCamTests" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				57252BF52FF8159100C801E0 /* Debug */,
@@ -582,7 +596,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		57252BF72FF8159100C801E0 /* Build configuration list for PBXNativeTarget "camUITests" */ = {
+		57252BF72FF8159100C801E0 /* Build configuration list for PBXNativeTarget "WearableCamUITests" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				57252BF82FF8159100C801E0 /* Debug */,
