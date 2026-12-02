@@ -22,12 +22,17 @@ final class camUITests: XCTestCase {
         // Put teardown code here. This method is called after the invocation of each test method in the class.
     }
 
-    func testExample() throws {
-        // UI tests must launch the application that they test.
+    func testLibraryIsAvailableWithoutACamera() {
         let app = XCUIApplication()
         app.launch()
 
-        // Use XCTAssert and related functions to verify your tests produce the correct results.
+        let library = app.buttons["open-library"]
+        XCTAssertTrue(library.waitForExistence(timeout: 5))
+        library.tap()
+        XCTAssertTrue(app.navigationBars["Library"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["Imported photos and clips appear here."].exists)
+        app.navigationBars["Library"].buttons["Done"].tap()
+        XCTAssertTrue(library.waitForExistence(timeout: 5))
     }
 
     func testLaunchPerformance() throws {

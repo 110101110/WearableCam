@@ -1,56 +1,67 @@
-//
-//  DiscoveryView.swift
-//  WearableCam
-//
-//  Created by zqt  on 07/07/2026.
-//
-
 import SwiftUI
 
 struct DeviceDiscoveryView: View {
-    @ObservedObject var bleManager: BluetoothManager
-    @State private var isAnimating = false
-    
+    @ObservedObject var bluetooth: BluetoothManager
+
     var body: some View {
-        VStack(spacing: 35) {
-            Spacer()
-            
-            ZStack {
-                Circle()
-                    .stroke(Color.blue.opacity(0.2), lineWidth: 2)
-                    .frame(width: 160, height: 160)
-                    .scaleEffect(isAnimating ? 1.4 : 0.9)
-                    .opacity(isAnimating ? 0.0 : 1.0)
-                
-                Circle()
-                    .fill(Color.blue.opacity(0.1))
-                    .frame(width: 120, height: 120)
-                
-                Image(systemName: "camera.aperture")
-                    .font(.system(size: 50))
-                    .foregroundColor(.blue)
-            }
-            .onAppear {
-                withAnimation(Animation.easeInOut(duration: 1.5).repeatForever(autoreverses: false)) {
-                    isAnimating = true
+        VStack(alignment: .leading, spacing: 16) {
+            Image(systemName: "dot.radiowaves.left.and.right")
+                .font(.system(size: 28, weight: .light))
+                .foregroundStyle(CameraTheme.accent)
+                .accessibilityHidden(true)
+
+            Text(title)
+                .font(.title2.weight(.medium))
+                .accessibilityAddTraits(.isHeader)
+
+            switch bluetooth.state {
+            case .unavailable(let message):
+                Text(message).foregroundStyle(.secondary)
+            case .waiting, .connecting:
+                ProgressView()
+            case .scanning:
+                if bluetooth.devices.isEmpty {
+                    Text("Power on the camera and keep it nearby.")
+                        .foregroundStyle(.secondary)
+                    ProgressView().accessibilityLabel("Scanning for cameras")
+                } else {
+                    ForEach(bluetooth.devices) { device in
+                        Button {
+                            bluetooth.connect(device)
+                        } label: {
+                            HStack {
+                                Image(systemName: "camera")
+                                Text(device.name)
+                                Spacer()
+                                Image(systemName: "chevron.right").font(.caption)
+                            }
+                            .frame(minHeight: 44)
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityHint("Connect to this camera")
+                    }
                 }
+            case .ready: EmptyView()
             }
-            
-            VStack(spacing: 8) {
-                Text("Searching for WearableCam")
-                    .font(.title2)
-                    .bold()
-                Text("Make sure your camera hardware is powered on.")
+
+            if let message = bluetooth.connectionMessage {
+                Text(message)
                     .font(.subheadline)
-                    .foregroundColor(.secondary)
-                    .multilineTextAlignment(.center)
+                    .foregroundStyle(.orange)
             }
-            .padding(.horizontal)
-            
-            ProgressView()
-                .scaleEffect(1.2)
-            
-            Spacer()
+        }
+        .padding(20)
+        .frame(maxWidth: .infinity, minHeight: 178, alignment: .leading)
+        .background(CameraTheme.panel, in: RoundedRectangle(cornerRadius: 22))
+    }
+
+    private var title: String {
+        switch bluetooth.state {
+        case .waiting: return "Starting Bluetooth"
+        case .connecting: return "Connecting"
+        case .scanning: return bluetooth.devices.isEmpty ? "Looking for cameras" : "Choose a camera"
+        case .unavailable: return "Bluetooth unavailable"
+        case .ready: return "Camera connected"
         }
     }
 }

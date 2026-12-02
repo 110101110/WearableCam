@@ -16,8 +16,12 @@
 		57252BEC2FF8159100C801E0 /* camUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 57252BEB2FF8159100C801E0 /* camUITests.swift */; };
 		57252BEE2FF8159100C801E0 /* camUITestsLaunchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 57252BED2FF8159100C801E0 /* camUITestsLaunchTests.swift */; };
 		57252BFB2FF818FD00C801E0 /* BluetoothManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 57252BFA2FF818FD00C801E0 /* BluetoothManager.swift */; };
-		572F70002FFDA8EB007B23FC /* WifiProvisioningView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 572F6FFF2FFDA8EB007B23FC /* WifiProvisioningView.swift */; };
+		572F70002FFDA8EB007B23FC /* LibraryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 572F6FFF2FFDA8EB007B23FC /* LibraryView.swift */; };
 		572F70022FFDAA6C007B23FC /* DeviceDiscoveryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 572F70012FFDAA6C007B23FC /* DeviceDiscoveryView.swift */; };
+		A0A01FE00000000000002001 /* CameraModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0A01FE00000000000001001 /* CameraModel.swift */; };
+		A0A01FE00000000000002002 /* MediaPipeline.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0A01FE00000000000001002 /* MediaPipeline.swift */; };
+		A0A01FE00000000000002003 /* ImportLibrary.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0A01FE00000000000001003 /* ImportLibrary.swift */; };
+		A0A01FE00000000000003003 /* CameraCore in Frameworks */ = {isa = PBXBuildFile; productRef = A0A01FE00000000000003002 /* CameraCore */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -50,8 +54,11 @@
 		57252BEB2FF8159100C801E0 /* camUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = camUITests.swift; sourceTree = "<group>"; };
 		57252BED2FF8159100C801E0 /* camUITestsLaunchTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = camUITestsLaunchTests.swift; sourceTree = "<group>"; };
 		57252BFA2FF818FD00C801E0 /* BluetoothManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BluetoothManager.swift; sourceTree = "<group>"; };
-		572F6FFF2FFDA8EB007B23FC /* WifiProvisioningView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WifiProvisioningView.swift; sourceTree = "<group>"; };
+		572F6FFF2FFDA8EB007B23FC /* LibraryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryView.swift; sourceTree = "<group>"; };
 		572F70012FFDAA6C007B23FC /* DeviceDiscoveryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeviceDiscoveryView.swift; sourceTree = "<group>"; };
+		A0A01FE00000000000001001 /* CameraModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraModel.swift; sourceTree = "<group>"; };
+		A0A01FE00000000000001002 /* MediaPipeline.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MediaPipeline.swift; sourceTree = "<group>"; };
+		A0A01FE00000000000001003 /* ImportLibrary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImportLibrary.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -59,6 +66,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				A0A01FE00000000000003003 /* CameraCore in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -104,9 +112,12 @@
 			children = (
 				57252BD02FF8159000C801E0 /* camApp.swift */,
 				57252BFA2FF818FD00C801E0 /* BluetoothManager.swift */,
+				A0A01FE00000000000001003 /* ImportLibrary.swift */,
+				A0A01FE00000000000001002 /* MediaPipeline.swift */,
+				A0A01FE00000000000001001 /* CameraModel.swift */,
 				572F70012FFDAA6C007B23FC /* DeviceDiscoveryView.swift */,
 				570D1DCC2FFDA25E00103A4B /* ControlDashboardView.swift */,
-				572F6FFF2FFDA8EB007B23FC /* WifiProvisioningView.swift */,
+				572F6FFF2FFDA8EB007B23FC /* LibraryView.swift */,
 				57252BD22FF8159000C801E0 /* ContentView.swift */,
 				57252BD42FF8159100C801E0 /* Assets.xcassets */,
 				57252BD62FF8159100C801E0 /* Preview Content */,
@@ -155,6 +166,9 @@
 			dependencies = (
 			);
 			name = WearableCam;
+			packageProductDependencies = (
+				A0A01FE00000000000003002 /* CameraCore */,
+			);
 			productName = cam;
 			productReference = 57252BCD2FF8159000C801E0 /* WearableCam.app */;
 			productType = "com.apple.product-type.application";
@@ -228,6 +242,9 @@
 			);
 			mainGroup = 57252BC42FF8159000C801E0;
 			productRefGroup = 57252BCE2FF8159000C801E0 /* Products */;
+			packageReferences = (
+				A0A01FE00000000000003001 /* XCLocalSwiftPackageReference "../CameraCore" */,
+			);
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
@@ -271,9 +288,12 @@
 			files = (
 				57252BD32FF8159000C801E0 /* ContentView.swift in Sources */,
 				572F70022FFDAA6C007B23FC /* DeviceDiscoveryView.swift in Sources */,
-				572F70002FFDA8EB007B23FC /* WifiProvisioningView.swift in Sources */,
+				572F70002FFDA8EB007B23FC /* LibraryView.swift in Sources */,
 				570D1DCD2FFDA25E00103A4B /* ControlDashboardView.swift in Sources */,
 				57252BFB2FF818FD00C801E0 /* BluetoothManager.swift in Sources */,
+				A0A01FE00000000000002003 /* ImportLibrary.swift in Sources */,
+				A0A01FE00000000000002002 /* MediaPipeline.swift in Sources */,
+				A0A01FE00000000000002001 /* CameraModel.swift in Sources */,
 				57252BD12FF8159000C801E0 /* camApp.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -309,6 +329,21 @@
 			targetProxy = 57252BE82FF8159100C801E0 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		A0A01FE00000000000003001 /* XCLocalSwiftPackageReference "../CameraCore" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ../CameraCore;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		A0A01FE00000000000003002 /* CameraCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A0A01FE00000000000003001 /* XCLocalSwiftPackageReference "../CameraCore" */;
+			productName = CameraCore;
+		};
+/* End XCSwiftPackageProductDependency section */
 
 /* Begin XCBuildConfiguration section */
 		57252BEF2FF8159100C801E0 /* Debug */ = {
@@ -544,7 +579,7 @@
 				SWIFT_EMIT_LOC_STRINGS = NO;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_TARGET_NAME = cam;
+				TEST_TARGET_NAME = WearableCam;
 			};
 			name = Debug;
 		};
@@ -562,7 +597,7 @@
 				SWIFT_EMIT_LOC_STRINGS = NO;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_TARGET_NAME = cam;
+				TEST_TARGET_NAME = WearableCam;
 			};
 			name = Release;
 		};

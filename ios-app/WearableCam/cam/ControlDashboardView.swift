@@ -1,161 +1,207 @@
+import CameraCore
 import SwiftUI
 
 struct ControlDashboardView: View {
-    @ObservedObject var bleManager: BluetoothManager
-    
-    // Manage state tracking loops for your hardware toggles
-    @State private var isRecording = false
-    @State private var isFlashOn = false
-    
+    @ObservedObject var model: CameraModel
+    @State private var showInterval = false
+    @State private var intervalText = ""
+
     var body: some View {
-        NavigationView {
-            VStack(spacing: 35) {
-                
-                // 1. SYSTEM TELEMETRY CARD
-                VStack(alignment: .leading, spacing: 15) {
-                    Text("Device Status")
-                        .font(.caption)
-                        .bold()
-                        .foregroundColor(.secondary)
-                        .textCase(.uppercase)
-                    
-                    HStack(spacing: 15) {
-                        Image(systemName: batteryIcon(for: bleManager.batteryLevel))
-                            .font(.title3)
-                            .foregroundColor(batteryColor(for: bleManager.batteryLevel))
-                        
-                        VStack(alignment: .leading, spacing: 5) {
-                            HStack {
-                                Text("Camera Battery")
-                                    .font(.body)
-                                Spacer()
-                                Text("\(bleManager.batteryLevel)%")
-                                    .font(.subheadline).bold()
-                                    .foregroundColor(.secondary)
-                            }
-                            
-                            GeometryReader { geo in
-                                ZStack(alignment: .leading) {
-                                    Capsule()
-                                        .fill(Color(.systemGray5))
-                                        .frame(height: 8)
-                                    
-                                    Capsule()
-                                        .fill(batteryColor(for: bleManager.batteryLevel))
-                                        .frame(width: geo.size.width * CGFloat(Double(bleManager.batteryLevel) / 100.0), height: 8)
-                                }
-                            }
-                            .frame(height: 8)
-                        }
-                    }
-                }
-                .padding()
-                .background(Color(.secondarySystemGroupedBackground))
-                .cornerRadius(12)
-                
-                // 2. INDIVIDUAL ROUND BUTTON CONTROLS (HORIZONTAL GRID)
-                VStack(spacing: 15) {
-                    Text("Hardware Controls")
-                        .font(.caption)
-                        .bold()
-                        .foregroundColor(.secondary)
-                        .textCase(.uppercase)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                    
-                    HStack(spacing: 40) {
-                        // --- BUTTON A: SHUTTER ---
-                        Button(action: {
-                            bleManager.triggerShutter()
-                        }) {
-                            VStack(spacing: 8) {
-                                Image(systemName: "camera.fill")
-                                    .font(.title)
-                                    .frame(width: 70, height: 70)
-                                    .overlay(Circle().stroke(Color.blue, lineWidth: 2))
-                                Text("Shutter")
-                                    .font(.caption)
-                            }
-                        }
-                        .buttonStyle(BorderlessButtonStyle())
-                        
-                        // --- BUTTON B: FLASH ---
-                        Button(action: {
-                            isFlashOn.toggle()
-                            bleManager.setFlash(on: isFlashOn)
-                        }) {
-                            VStack(spacing: 8) {
-                                Image(systemName: isFlashOn ? "bolt.fill" : "bolt.slash.fill")
-                                    .font(.title)
-                                    .foregroundColor(isFlashOn ? .orange : .gray)
-                                    .frame(width: 70, height: 70)
-                                    .overlay(Circle().stroke(isFlashOn ? Color.orange : Color.gray, lineWidth: 2))
-                                Text("Flash")
-                                    .font(.caption)
-                            }
-                        }
-                        .buttonStyle(BorderlessButtonStyle())
-                        
-                        // --- BUTTON C: RECORD ---
-                        Button(action: {
-                            isRecording.toggle()
-                            bleManager.setRecord(on: isRecording)
-                        }) {
-                            VStack(spacing: 8) {
-                                Image(systemName: isRecording ? "stop.circle.fill" : "record.circle")
-                                    .font(.title)
-                                    .foregroundColor(.red)
-                                    .frame(width: 70, height: 70)
-                                    .overlay(Circle().stroke(Color.red, lineWidth: 2))
-                                Text(isRecording ? "Stop" : "Record")
-                                    .font(.caption)
-                            }
-                        }
-                        .buttonStyle(BorderlessButtonStyle())
-                    }
-                    .padding(.vertical)
-                }
-                .padding()
-                .background(Color(.secondarySystemGroupedBackground))
-                .cornerRadius(12)
-                
-                // 3. SEPARATED VIEW NAVIGATION LINK
-                NavigationLink(destination: WifiProvisioningView(bleManager: bleManager)) {
+        VStack(alignment: .leading, spacing: 24) {
+            statusPanel
+            modePicker
+            if model.mode == .stopMotion && model.status?.recording == nil {
+                Button {
+                    intervalText = String(model.interval)
+                    showInterval = true
+                } label: {
                     HStack {
-                        Label("Configure Camera Wi-Fi", systemImage: "wifi")
-                            .foregroundColor(.primary)
-                            .bold()
+                        Label("Capture interval", systemImage: "timer")
                         Spacer()
-                        Image(systemName: "chevron.right")
-                            .foregroundColor(.secondary)
+                        Text("\(model.interval) s").monospacedDigit()
+                        Image(systemName: "chevron.up.chevron.down").font(.caption)
                     }
-                    .padding()
-                    .background(Color(.secondarySystemGroupedBackground))
-                    .cornerRadius(12)
+                    .padding(15)
+                    .background(CameraTheme.panel, in: RoundedRectangle(cornerRadius: 13))
                 }
-                
+                .buttonStyle(.plain)
+                .disabled(model.work != nil)
+            }
+            captureControls
+        }
+        .sheet(isPresented: $showInterval) { intervalEditor }
+    }
+
+    private var statusPanel: some View {
+        VStack(alignment: .leading, spacing: 18) {
+            HStack {
+                Circle()
+                    .fill(indicator)
+                    .frame(width: 8, height: 8)
+                    .accessibilityHidden(true)
+                Text(statusTitle)
+                    .font(.system(.caption, design: .monospaced, weight: .medium))
+                    .textCase(.uppercase)
+                    .tracking(1)
+                Spacer()
+                Image(systemName: "dot.radiowaves.left.and.right")
+                    .foregroundStyle(.secondary)
+                    .accessibilityHidden(true)
+            }
+
+            HStack(alignment: .bottom) {
+                if let status = model.status, status.recording != nil {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(status.frames.formatted())
+                            .font(.system(size: 62, weight: .light, design: .monospaced))
+                            .monospacedDigit()
+                            .contentTransition(.numericText())
+                        Text(status.frames == 1 ? "frame captured" : "frames captured")
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
+                    }
+                } else {
+                    Text(model.mode.title)
+                        .font(.system(size: 42, weight: .light))
+                        .tracking(-1.6)
+                        .accessibilityAddTraits(.isHeader)
+                }
                 Spacer()
             }
-            .padding()
-            .navigationTitle("WearableCam")
-            .background(Color(.systemGroupedBackground).ignoresSafeArea())
+
+            if let message = statusDetail {
+                Text(message)
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+            }
+        }
+        .padding(20)
+        .frame(maxWidth: .infinity, minHeight: 178, alignment: .leading)
+        .background(CameraTheme.panel, in: RoundedRectangle(cornerRadius: 22))
+        .overlay {
+            RoundedRectangle(cornerRadius: 22).strokeBorder(.white.opacity(0.08))
         }
     }
-    
-    // --- Telemetry Helpers ---
-    private func batteryIcon(for level: Int) -> String {
-        switch level {
-        case 0...20:   return "battery.25"
-        case 21...50:  return "battery.50"
-        case 51...85:  return "battery.75"
-        default:       return "battery.100"
+
+    private var indicator: Color {
+        if model.status?.recording != nil { return .red }
+        if model.status?.cameraReady == true && model.status?.storageReady == true { return CameraTheme.accent }
+        return .orange
+    }
+
+    private var statusTitle: String {
+        guard let status = model.status else { return "Checking camera" }
+        if status.recording != nil { return "Recording · \(model.mode.title)" }
+        if !status.cameraReady || !status.storageReady { return "Needs attention" }
+        return "Camera ready"
+    }
+
+    private var statusDetail: String? {
+        guard let status = model.status else { return nil }
+        if !status.cameraReady { return "Check the camera module and restart the board." }
+        if !status.storageReady { return "Insert a formatted microSD card and restart the board." }
+        if let failure = status.lastFailure { return failure.localizedDescription }
+        if model.work == .downloading { return "Importing from camera…" }
+        if model.work == .encoding { return "Preparing import…" }
+        return model.notice
+    }
+
+    private var modePicker: some View {
+        Picker("Capture mode", selection: $model.mode) {
+            ForEach(CaptureMode.allCases) { mode in
+                Text(mode.title).tag(mode)
+            }
+        }
+        .pickerStyle(.segmented)
+        .accessibilityIdentifier("capture-mode")
+        .disabled(model.status?.recording != nil || model.work != nil)
+    }
+
+    private var captureControls: some View {
+        HStack(spacing: 12) {
+            Button(action: model.capture) {
+                HStack(spacing: 10) {
+                    if model.work == .control {
+                        ProgressView().tint(CameraTheme.background)
+                    } else {
+                        Image(systemName: model.status?.recording != nil ? "stop.fill" :
+                                (model.mode == .photo ? "camera" : "record.circle"))
+                    }
+                    Text(captureTitle)
+                        .fontWeight(.semibold)
+                }
+                .frame(maxWidth: .infinity, minHeight: 58)
+                .foregroundStyle(CameraTheme.background)
+                .background(model.status?.recording != nil ? Color(red: 1, green: 0.48, blue: 0.44) : CameraTheme.accent,
+                            in: RoundedRectangle(cornerRadius: 16))
+            }
+            .buttonStyle(.plain)
+            .disabled(!model.canCapture)
+            .opacity(model.canCapture || model.work == .control ? 1 : 0.45)
+
+            Button(action: model.toggleFlash) {
+                let enabled = model.status?.flash == true
+                Image(systemName: enabled ? "bolt.fill" : "bolt.slash")
+                    .font(.title3)
+                    .foregroundStyle(enabled ? CameraTheme.accent : .secondary)
+                    .frame(width: 60, height: 58)
+                    .background(CameraTheme.panel, in: RoundedRectangle(cornerRadius: 16))
+            }
+            .buttonStyle(.plain)
+            .disabled(model.status == nil || model.work != nil)
+            .accessibilityLabel("Flash")
+            .accessibilityValue(model.status?.flash == true ? "On" : "Off")
+            .accessibilityHint("Toggles the onboard light for captures")
         }
     }
-    
-    private func batteryColor(for level: Int) -> Color {
-        switch level {
-        case 0...20:   return .red
-        case 21...50:  return .orange
-        default:       return .green
+
+    private var captureTitle: String {
+        if model.status?.recording != nil { return "Stop recording" }
+        switch model.mode {
+        case .photo: return "Take photo"
+        case .stopMotion: return "Start sequence"
+        case .video: return "Record video"
         }
+    }
+
+    private var intervalEditor: some View {
+        NavigationStack {
+            Form {
+                Section {
+                    TextField("Seconds", text: $intervalText)
+                        .keyboardType(.numberPad)
+                        .accessibilityLabel("Interval in seconds")
+                    Picker("Preset", selection: $intervalText) {
+                        if !["1", "3", "5", "10", "30", "60"].contains(intervalText) {
+                            Text("Custom").tag(intervalText)
+                        }
+                        ForEach(["1", "3", "5", "10", "30", "60"], id: \.self) { value in
+                            Text("\(value) s").tag(value)
+                        }
+                    }
+                } header: {
+                    Text("Seconds between photos")
+                } footer: {
+                    Text("Choose 1–3,600 seconds. The finished clip plays at 12 frames per second.")
+                }
+            }
+            .navigationTitle("Capture interval")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Cancel") { showInterval = false }
+                }
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Apply") {
+                        if let value = Int(intervalText), (1...3600).contains(value) {
+                            model.interval = value
+                            showInterval = false
+                        }
+                    }
+                    .disabled(!(1...3600).contains(Int(intervalText) ?? 0))
+                }
+            }
+        }
+        .presentationDetents([.medium, .large])
     }
 }
